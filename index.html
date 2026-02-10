@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Dispensasi Siswa - SMA Negeri 1 Magetan</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <div class="logo">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <div class="school-info">
+                    <h1>SMA Negeri 1 Magetan</h1>
+                    <p>Sistem Dispensasi Siswa</p>
+                </div>
+            </div>
+            <div class="header-info">
+                <p><i class="fas fa-calendar-day"></i> <span id="current-date"></span></p>
+                <p><i class="fas fa-clock"></i> <span id="current-time"></span></p>
+            </div>
+        </header>
+
+        <main>
+            <div class="dashboard">
+                <div class="stats">
+                    <div class="stat-card">
+                        <h3>Sedang Dispensasi</h3>
+                        <p id="active-dispensation">0</p>
+                        <i class="fas fa-user-clock"></i>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Total Hari Ini</h3>
+                        <p id="today-dispensation">0</p>
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Selesai</h3>
+                        <p id="completed-dispensation">0</p>
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                </div>
+
+                <div class="content-wrapper">
+                    <section class="input-section">
+                        <h2><i class="fas fa-edit"></i> Form Dispensasi Siswa</h2>
+                        <form id="dispensation-form">
+                            <div class="form-group">
+                                <label for="student-name"><i class="fas fa-user"></i> Nama Siswa</label>
+                                <input type="text" id="student-name" placeholder="Masukkan nama lengkap siswa" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="student-class"><i class="fas fa-users"></i> Kelas</label>
+                                <select id="student-class" required>
+                                    <option value="">Pilih Kelas</option>
+                                    <option value="X MIPA 1">X MIPA 1</option>
+                                    <option value="X MIPA 2">X MIPA 2</option>
+                                    <option value="X MIPA 3">X MIPA 3</option>
+                                    <option value="X IPS 1">X IPS 1</option>
+                                    <option value="X IPS 2">X IPS 2</option>
+                                    <option value="XI MIPA 1">XI MIPA 1</option>
+                                    <option value="XI MIPA 2">XI MIPA 2</option>
+                                    <option value="XI MIPA 3">XI MIPA 3</option>
+                                    <option value="XI IPS 1">XI IPS 1</option>
+                                    <option value="XI IPS 2">XI IPS 2</option>
+                                    <option value="XII MIPA 1">XII MIPA 1</option>
+                                    <option value="XII MIPA 2">XII MIPA 2</option>
+                                    <option value="XII MIPA 3">XII MIPA 3</option>
+                                    <option value="XII IPS 1">XII IPS 1</option>
+                                    <option value="XII IPS 2">XII IPS 2</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="dispensation-reason"><i class="fas fa-file-alt"></i> Alasan Dispensasi</label>
+                                <select id="dispensation-reason" required>
+                                    <option value="">Pilih Alasan</option>
+                                    <option value="Keperluan Keluarga">Keperluan Keluarga</option>
+                                    <option value="Kegiatan Sekolah">Kegiatan Sekolah</option>
+                                    <option value="Lomba/Academik">Lomba/Academik</option>
+                                    <option value="Sakit">Sakit</option>
+                                    <option value="Izin Pribadi">Izin Pribadi</option>
+                                    <option value="Lainnya">Lainnya</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="duration"><i class="fas fa-clock"></i> Durasi Waktu</label>
+                                <div class="duration-input">
+                                    <input type="number" id="duration" min="1" max="8" value="1" required>
+                                    <span>Jam Pelajaran</span>
+                                </div>
+                                <div class="duration-note">
+                                    <small>1 jam pelajaran = 45 menit</small>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="additional-info"><i class="fas fa-info-circle"></i> Keterangan Tambahan (Opsional)</label>
+                                <textarea id="additional-info" rows="3" placeholder="Tambahkan keterangan jika diperlukan..."></textarea>
+                            </div>
+                            
+                            <div class="form-buttons">
+                                <button type="submit" class="btn-submit">
+                                    <i class="fas fa-plus-circle"></i> Tambahkan ke Daftar
+                                </button>
+                                <button type="button" id="reset-form" class="btn-reset">
+                                    <i class="fas fa-redo"></i> Reset Form
+                                </button>
+                            </div>
+                        </form>
+                    </section>
+
+                    <section class="list-section">
+                        <div class="section-header">
+                            <h2><i class="fas fa-list"></i> Daftar Siswa Sedang Dispensasi</h2>
+                            <div class="list-actions">
+                                <button id="refresh-list" class="btn-refresh">
+                                    <i class="fas fa-sync-alt"></i> Refresh
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="table-container">
+                            <table id="dispensation-table">
+                                <thead>
+                                    <tr>
+                                        <th>No</th>
+                                        <th>Nama Siswa</th>
+                                        <th>Kelas</th>
+                                        <th>Alasan</th>
+                                        <th>Durasi</th>
+                                        <th>Waktu Mulai</th>
+                                        <th>Status</th>
+                                        <th>Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="table-body">
+                                    <!-- Data akan diisi oleh JavaScript -->
+                                    <tr id="empty-row">
+                                        <td colspan="8" class="empty-table">
+                                            <i class="fas fa-clipboard-list"></i>
+                                            <p>Tidak ada siswa sedang dispensasi</p>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <div class="table-footer">
+                            <p>Catatan: Klik tombol <strong>"Selesai"</strong> ketika siswa sudah kembali ke kelas</p>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>© 2023 SMA Negeri 1 Magetan. Sistem Dispensasi Siswa v1.0</p>
+            <p>Jl. Pahlawan No. 123, Magetan | Telp: (0351) 123456</p>
+        </footer>
+    </div>
+
+    <!-- Notification Container -->
+    <div id="notification-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
